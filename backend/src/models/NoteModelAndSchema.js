@@ -1,3 +1,5 @@
+//path models -- NoteModelAndSchema.js
+
 import mongoose from "mongoose";
 
 //buat schema (aturan data yanng masuk ke database 
@@ -19,3 +21,5 @@ const noteSchema = new mongoose.Schema({
 const NoteModel = mongoose.model("Note", noteSchema);
 
 export default NoteModel;
+
+

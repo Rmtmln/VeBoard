@@ -1,3 +1,5 @@
+//path controllers -- notesController.js
+
 import mongoose from "mongoose";
 import { bannerInfo, bannerError } from "../dll/banner.js";
 import NoteModel from "../models/NoteModelAndSchema.js"
@@ -136,3 +138,8 @@ async function deleteNotes(req, res) {
 }
 
 export { getAllNotes, getSpecificNotes, createNotes, updateNotes, deleteNotes };
+
+
+
+
+
