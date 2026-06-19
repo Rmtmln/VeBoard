@@ -1,6 +1,7 @@
 //nge import lib yang di butuhkan
 //path app.js 
 import express from "express"
+import cors from "cors";
 import notesRoutes from "./routes/notesRoutes.js";
 import connectDB from "./config/db.js";
 import dotenv from "dotenv";
@@ -19,6 +20,10 @@ const PORT = process.env.PORT || 5001;
 
 //pasang middleware agar express dapat baca dan ngobok ngobok file json
 app.use(express.json());
+app.use(cors({
+    origin: "http://localhost:5173",
+})
+);
 
 //pasang endpoint ke routes (notesRoutes) agar gak dry endpoint
 app.use("/api/notes", notesRoutes);
