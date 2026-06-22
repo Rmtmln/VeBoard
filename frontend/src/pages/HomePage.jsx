@@ -1,7 +1,6 @@
 import axios from "axios"
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast"
-import { Frown, FrownIcon, PenIcon } from "lucide-react";
 
 import Navbar from "../components/Navbar";
 import RateLimitedUI from "../components/RateLimitedUI"
@@ -11,7 +10,7 @@ import NotesNotFound from "../components/NoteNotFound";
 //pertama seperti bisa import import dulu ada import fungsi/method dr lib dan ada dr 
 // kode file lain misal UI ratelimit dr component atau noteCardnya 
 
-const HomePage = () => {
+const HomePage = ({appsTheme, setAppTheme}) => {
 //seperti biasa buat variabel function 
   
   const [isRateLimited, setIsRateLimited] = useState(false)
@@ -49,8 +48,10 @@ const HomePage = () => {
     fetchNotes();
   }, []);
 
+
+
   return <div className="min-h-screen">
-    <Navbar />
+    <Navbar appsTheme={appsTheme} setAppTheme={setAppTheme} />
 
     {isRateLimited && <RateLimitedUI />}
 
@@ -63,8 +64,8 @@ const HomePage = () => {
       {notes.length > 0 && !isRateLimited && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {notes.map((note) => (
-            <div>
-              <NoteCard key={note._id} note={note} setNotes={setNotes}/>
+            <div key={note._id}>
+              <NoteCard  note={note} setNotes={setNotes}/>
             </div>
           ))}
         </div>

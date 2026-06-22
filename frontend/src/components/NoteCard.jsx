@@ -29,8 +29,8 @@ const NoteCard = ({note,setNotes}) => {
 
 
   return <Link to={`/NoteDetail/${note._id}`}
-    className="card hover:shadow-lg transition-all duration-200 
-    border-t-4 border-solid border-[#5e1d6e] bg-pink-200"
+    className="card card-bordered hover:shadow-lg transition-all duration-200 
+    border-t-4 border-solid border-primary"
     >
 
         <div className="card-body ">
@@ -52,3 +52,4 @@ const NoteCard = ({note,setNotes}) => {
 }
 
 export default NoteCard
+

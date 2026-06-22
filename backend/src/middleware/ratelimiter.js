@@ -6,7 +6,7 @@ import redisClient from "../config/redis.js";
 const ratelimiter = async (req, res, next) => {
     const IP = req.ip  //kita liat ip user dan masukin ke variabel IP
     const key = `rate_limit${IP}`;   //lalu kita baut key untuk reids dengan ratelimit:ip_user
-    const limit = 10;  //kasih limit atau batasan request 10 kali 
+    const limit = 100;  //kasih limit atau batasan request 10 kali 
     const windowSeconds = 60;  //kitakasih jeda waktu blokir 1 menit
 
     //kita kasih blok try biar nanti kalau ada apa apa gak langsung gagal mulai backednnya
