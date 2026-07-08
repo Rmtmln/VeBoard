@@ -4,33 +4,47 @@ services:
   mongodb:
     image: mongo:latest
     container_name: mongodb_veboard
+    env_file:
+      - ./backend/.env
     ports:
       - "27017:27017"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_ROOT_USERNAME: ${DB_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - mongo-data:/data/db 
+      - mongo-data:/data/db
     restart: always
 
   redis:
-    image: redis:alpine 
+    image: redis:alpine
     container_name: redis_veboard
     ports:
-      - "6379:6379" 
+      - "6379:6379"
     restart: always
 
+  backend:
+    build: ./backend
+    container_name: backend_veboard
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongodb
+      - redis
+    env_file:
+      - ./backend/.env
+    restart: always
 
-  # backend:
-  #   build: ./backend
-  #   ports:
-  #     - "5000:5000"
-  #   depends_on:
-  #     - mongodb
-  #     - redis
-  #   environment:
-  #     MONGO_URI: mongodb://admin:password@mongodb:27017/todoDB?authSource=admin
-  #     REDIS_URL: redis://redis:6379
+  frontend:
+    build: ./frontend
+    container_name: frontend_veboard
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    restart: always
 
 volumes:
   mongo-data:

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
-import axios from 'axios';
+import api from "../lib/axios.js";
 import toast from 'react-hot-toast';
 import { ArrowLeftIcon, LoaderCircle, Trash2Icon } from 'lucide-react';
 
@@ -17,7 +17,7 @@ const NoteDetailPage = () => {
   useEffect(() => {
     const fetchNote = async() => {
       try {
-          const res = await axios.get(`http://localhost:5001/api/notes/${id}`);
+          const res = await api.get(`/api/notes/${id}`);
           setNote(res.data.data);
       } catch (error) {
         console.log("error in fetching note", error);
@@ -34,7 +34,7 @@ const NoteDetailPage = () => {
     if(!window.confirm("are you sure want to delete this note?")) return;
 
     try {
-      await axios.delete(`http://localhost:5001/api/notes/${id}`)
+      await api.delete(`/api/notes/${id}`)
       toast.success("Note deleted");
       navigate('/');
     } catch (error) {
@@ -52,7 +52,7 @@ const NoteDetailPage = () => {
     setSaving(true)
 
     try {
-      await axios.put(`http://localhost:5001/api/notes/${id}`, note);
+      await api.put(`/api/notes/${id}`, note);
       toast.success("Note Updated succefully");
       setTimeout(() => {
         navigate('/');

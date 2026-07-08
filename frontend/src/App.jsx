@@ -1,11 +1,11 @@
 import { Routes, Route } from 'react-router'
 import { Toaster } from 'react-hot-toast'
+import { useState } from 'react'
 
 import HomePage from './pages/HomePage'
 import CreatePage from './pages/CreatePage'
 import NoteDetailPage from './pages/NoteDetailPage'
 import About from './pages/About'
-import { useState } from 'react'
 
 const App = () => {
 

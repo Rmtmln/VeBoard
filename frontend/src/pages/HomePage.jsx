@@ -1,7 +1,6 @@
-import axios from "axios"
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast"
-
+import api from "../lib/axios";
 import Navbar from "../components/Navbar";
 import RateLimitedUI from "../components/RateLimitedUI"
 import NoteCard from "../components/NoteCard";
@@ -29,7 +28,7 @@ const HomePage = ({appsTheme, setAppTheme}) => {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const res = await axios.get("http://localhost:5001/api/notes");
+        const res = await api.get("/api/notes");
         setNotes(res.data);
         setIsRateLimited(false);
       } catch (error) {
@@ -58,7 +57,7 @@ const HomePage = ({appsTheme, setAppTheme}) => {
     <div className="max-w-7xl mx-auto p-4 mt-6">
       {loading && <div className="text-center text-primary py-10">Loading notes....</div>}
 
-      {notes.length === 0 && !isRateLimited && <NotesNotFound/>}
+      {notes.length === 0 && !isRateLimited && !loading && <NotesNotFound/>}
 
 
       {notes.length > 0 && !isRateLimited && (

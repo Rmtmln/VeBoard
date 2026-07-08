@@ -8,7 +8,7 @@ import NoteModel from "../models/NoteModelAndSchema.js"
 async function getAllNotes(req, res) {
     try {
         //mencari semua objectnotes yang ada di db dan dismpan ke var notes
-        const notes = await NoteModel.find().sort({createAt: -1});
+        const notes = await NoteModel.find().sort({createdAt: -1});
 
         const totalNotes = notes.length;
         res.status(200).json(notes)

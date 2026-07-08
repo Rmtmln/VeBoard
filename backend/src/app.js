@@ -21,7 +21,7 @@ const PORT = process.env.PORT || 5001;
 //pasang middleware agar express dapat baca dan ngobok ngobok file json
 app.use(express.json());
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL,
 })
 );
 

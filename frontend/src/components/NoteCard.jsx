@@ -1,7 +1,7 @@
 import { PenSquareIcon, Trash2Icon } from "lucide-react";
 import { Link } from "react-router";
 import formatDate from "../lib/dateFormat.js";
-import axios from "axios";
+import api from "../lib/axios";
 import toast from "react-hot-toast";
 
 const NoteCard = ({note,setNotes}) => {
@@ -12,8 +12,10 @@ const NoteCard = ({note,setNotes}) => {
         if(!window.confirm("Are you sure to delete this note")) return;
 
         try {
-            await axios.delete(`http://localhost:5001/api/notes/${id}`);
+            await api.delete(`/api/notes/${id}`);
             setNotes((prevState) => prevState.filter(historinote => historinote._id !==  id));
+            // const res = await axios.get(`http://localhost:5001/api/notes`);
+            // setNotes(res.data);
 
             //nah di sini kita bisa lihat histori data yang sebelum di hapus dengan 
             //mengasij parameter penampung di variabel saklar note yaitu setnotes
