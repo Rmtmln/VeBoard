@@ -8,7 +8,7 @@ import NoteModel from "../models/NoteModelAndSchema.js"
 async function getAllNotes(req, res) {
     try {
         //mencari semua objectnotes yang ada di db dan dismpan ke var notes
-        const notes = await NoteModel.find().sort({createdAt: -1});
+        const notes = await NoteModel.find({user: req.user._id}).sort({createdAt: -1});
 
         const totalNotes = notes.length;
         res.status(200).json(notes)
@@ -31,7 +31,7 @@ async function getSpecificNotes(req, res) {
             return res.status(400).json({ message: "invalid Id format" });
         }
 
-        const getSpecificNote = await NoteModel.findById(id);
+        const getSpecificNote = await NoteModel.findOne({_id: id, user: req.user._id});
 
         if (!getSpecificNote) {
             console.log(`${bannerError} Note id not found user wrong input or somthing ${bannerError}`);
@@ -56,7 +56,11 @@ async function getSpecificNotes(req, res) {
 async function createNotes(req, res) {
     try {
         const { title, content } = req.body
-        const newNote = new NoteModel({ title: title, content: content });
+        const newNote = new NoteModel({ 
+            title: title, 
+            content: content, 
+            user: req.user._id
+        });
 
         await newNote.save()
         res.status(201).json({
@@ -83,8 +87,8 @@ async function updateNotes(req, res) {
             return res.status(400).json({ message: "invalid Id format" });
         }
 
-        const updatedNote = await NoteModel.findByIdAndUpdate(
-            id,
+        const updatedNote = await NoteModel.findOneAndUpdate(
+            {_id: id, user: req.user._id},
             { title: title, content: content },
             { returnDocument: "after" }
         );
@@ -116,7 +120,7 @@ async function deleteNotes(req, res) {
             return res.status(400).json({ message: "Invalid id format" });
         }
 
-        const deletedNote = await NoteModel.findByIdAndDelete(id);
+        const deletedNote = await NoteModel.findOneAndDelete({_id: id, user: req.user._id});
 
         if (!deletedNote) {
             console.log(`${bannerError} Note id not found user wrong input or somthing ${bannerError}`);

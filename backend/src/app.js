@@ -8,6 +8,7 @@ import dotenv from "dotenv";
 import { GREEN, RESET } from "./dll/banner.js";
 import logger from "./middleware/logger.js";
 import redisClient from "./config/redis.js";
+import userRoutes from "./routes/userRoutes.js"
 
 //mangggil config dotenv agar dapat baca konfigurasi di file .env
 dotenv.config();
@@ -27,6 +28,8 @@ app.use(cors({
 
 //pasang endpoint ke routes (notesRoutes) agar gak dry endpoint
 app.use("/api/notes", notesRoutes);
+app.use("/api/auth", userRoutes);
+
 
 //middleware buatan sendiri 
 app.use(logger);
