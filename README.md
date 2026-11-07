@@ -1,35 +1,14 @@
 # 📝 VeBoard (ToDoAps)
 
-**VeBoard** adalah aplikasi web pencatatan catatan & to-do list *full-stack* modern yang dibangun dengan arsitektur MERN (MongoDB, Express, React, Node.js) ditambah Redis untuk *caching/rate limiting*. Aplikasi ini dilengkapi dengan sistem autentikasi pengguna berbasis JWT, manajemen catatan (CRUD), proteksi route, pembatasan request (Rate Limiter), dan antarmuka interaktif dengan dukungan *theme toggle*.
-
+**VeBoard** adalah aplikasi web pencatatan catatan & to-do list *full-stack* modern
 ---
 
 ## 🚀 Fitur Utama
 
 - 🔐 **Autentikasi & Otorisasi Pengguna**:
-  - Registrasi akun baru dan login dengan validasi data & enkripsi password (`bcryptjs`).
-  - Autentikasi aman menggunakan JSON Web Token (JWT).
-  - Protected route di sisi frontend maupun backend (`authMiddleware`).
-  - Halaman profil untuk melihat info akun dan memperbarui *username*.
-
 - 📋 **Manajemen Catatan (CRUD)**:
-  - **Create**: Membuat catatan baru dengan judul dan konten.
-  - **Read**: Menampilkan semua catatan milik pengguna (diurutkan dari yang terbaru).
-  - **Update**: Mengedit judul dan isi catatan yang sudah ada.
-  - **Delete**: Menghapus catatan dengan dialog konfirmasi.
-  - Isolasi data: Setiap pengguna hanya dapat mengakses dan mengelola catatan miliknya sendiri.
-
 - 🛡️ **Keamanan & Rate Limiting**:
-  - Rate Limiter berbasis **Redis** per IP address untuk mencegah spam request dan brute-force.
-  - Tampilan khusus (UI Alert) saat pengguna terkena batas *rate limit* (HTTP 429).
-  - Interceptor Axios di frontend untuk penanganan token otomatis dan redirect saat sesi habis (HTTP 401).
-
 - 🎨 **Tampilan Modern & Responsif**:
-  - UI dibangun menggunakan **Tailwind CSS** dan **DaisyUI**.
-  - Fitur ganti tema (*Theme Switcher*: Valentine & Business/Dark mode).
-  - Notifikasi interaktif berbasis toast (`react-hot-toast`).
-  - Halaman kustom *Landing Page*, *About*, dan *404 Not Found* dengan animasi halus.
-
 ---
 
 ## 🛠️ Tech Stack
