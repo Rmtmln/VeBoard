@@ -1,17 +1,17 @@
-# 📝 VeBoard (ToDoAps)
+#  VeBoard (ToDoAps)
 
-**VeBoard** adalah aplikasi web pencatatan catatan & to-do list *full-stack* modern
+**VeBoard** adalah aplikasi web pencatatan catatan & to-do list 
 ---
 
-## 🚀 Fitur Utama
+##  Fitur Utama
 
-- 🔐 **Autentikasi & Otorisasi Pengguna**:
-- 📋 **Manajemen Catatan (CRUD)**:
-- 🛡️ **Keamanan & Rate Limiting**:
-- 🎨 **Tampilan Modern & Responsif**:
+-  **Autentikasi & Otorisasi Pengguna**:
+-  **Manajemen Catatan (CRUD)**:
+-  **Keamanan & Rate Limiting**:
+-  **Tampilan Modern & Responsif**:
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 ### **Backend**
 - **Runtime & Framework**: Node.js & Express.js (ES Modules)
@@ -33,7 +33,7 @@
 
 ---
 
-## 📁 Struktur Direktori
+## Struktur Direktori
 
 ```text
 ToDoAps/
@@ -67,7 +67,7 @@ ToDoAps/
 
 ---
 
-## 📡 Endpoint API
+## Endpoint API
 
 ### **Autentikasi (`/api/auth`)**
 | Method | Endpoint | Deskripsi | Proteksi |
